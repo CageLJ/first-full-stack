@@ -1,0 +1,44 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  //justify-content: flex-start;
+  //align-items: center;
+  background-color: whitesmoke;
+  height: 100px;
+    span {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-around;
+      align-items: center;
+      width: 80%;
+    }
+    figure {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      width: 10%;
+        img {
+          width: 100px;
+        }
+    }
+    .icons{
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      width: 15rem;
+
+      a{
+        text-decoration: none;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        .material-icons{
+          font-size: 2rem;
+          color: black;
+        }
+      }
+    }
+
+}
+

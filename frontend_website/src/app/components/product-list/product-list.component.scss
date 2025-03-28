@@ -1,0 +1,19 @@
+app-product {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 15rem;
+
+}
+.products {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 0 1rem 0;
+  margin-left: 10vw;
+  margin-right: 10vw;
+  margin-top: 0;
+}

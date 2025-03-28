@@ -1,0 +1,23 @@
+mat-card {
+  display: flex;
+  flex-direction: row;
+
+  //width: ;
+  //height: rem;
+  border: 2px;
+  border-style: solid;
+  border-radius: 10px;
+  border-color: black;
+  font-size: 12px;
+
+  img {
+    padding: 0;
+    //width: ;
+    height: 7rem;
+    border-radius: 10px 10px 0 0;
+  }
+
+  mat-card-content {
+    padding-left: 0.5rem;
+  }
+}

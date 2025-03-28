@@ -1,0 +1,14 @@
+<mat-card appearance="outlined">
+  <img mat-card-image src="assets/images/goggles.avif" alt="dit is een foto van (productname)">
+<!--  moet nog computed imagepath komen-->
+  <mat-card-content>
+    <h3>Product name</h3>
+    <span class="price-tag">
+    <p> €product Price</p>
+    </span>
+  </mat-card-content>
+  <mat-card-actions>
+    <button (click)="this.cartService.removeCartProduct(1)">Remove</button>
+<!--    hier moet nog de product.id worden ingevoegd!!!!-->
+  </mat-card-actions>
+</mat-card>
