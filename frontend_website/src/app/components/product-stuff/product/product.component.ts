@@ -1,5 +1,5 @@
 import {Component, computed, Input} from '@angular/core';
-import {Product} from '../../models/product.model';
+import {Product} from '../../../models/product.model';
 import {MatCard, MatCardActions, MatCardContent, MatCardImage} from '@angular/material/card';
 
 

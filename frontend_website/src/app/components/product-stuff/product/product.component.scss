@@ -30,4 +30,19 @@ mat-card {
     padding-top: 0;
     padding-bottom: 0;
   }
+  .add-to-cart-button{
+    background-color: black;
+    width: 6rem;
+    height: 1.2rem;
+    border: none;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+  }
+  .add-to-cart-button:hover{
+    background-color: black;
+    transform: scale(1.1);
+  }
 }

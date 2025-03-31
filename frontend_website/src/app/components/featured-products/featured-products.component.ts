@@ -1,5 +1,5 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {ProductComponent} from '../product/product.component';
+import {ProductComponent} from '../product-stuff/product/product.component';
 import {ProductService} from '../../services/product.service';
 
 @Component({

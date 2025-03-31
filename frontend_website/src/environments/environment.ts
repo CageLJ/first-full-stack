@@ -1,4 +1,4 @@
 export const environment = {
-  apiUrl: 'http://localhost:8080/api',
+  apiUrl: 'http://s1156901.student.inf-hsleiden.nl:26901/api',
   name: 'production',
 };

@@ -1,8 +1,8 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {ProductComponent} from '../product/product.component';
-import {DUMMY_PRODUCTS} from '../../dummy-products';
-import {ProductService} from '../../services/product.service';
-import {Product} from '../../models/product.model';
+import {DUMMY_PRODUCTS} from '../../../dummy-products';
+import {ProductService} from '../../../services/product.service';
+import {Product} from '../../../models/product.model';
 
 
 @Component({

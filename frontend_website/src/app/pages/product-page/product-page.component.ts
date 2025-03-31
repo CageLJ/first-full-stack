@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import {HeaderComponent} from '../../components/header/header.component';
-import {ProductListComponent} from '../../components/product-list/product-list.component';
+import {ProductListComponent} from '../../components/product-stuff/product-list/product-list.component';
 
 @Component({
   selector: 'app-product-page',
