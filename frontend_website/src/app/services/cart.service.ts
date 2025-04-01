@@ -51,7 +51,7 @@ export class CartService {
     this.cartProductsArray().reduce((total, product) => total + product.price, 0).toFixed(2)
   );
 
-  // whipe cart
+  // wipe cart
   public removeCart(): void {
     this.cartProductsArray.set([]);
     console.log("cart removed");
