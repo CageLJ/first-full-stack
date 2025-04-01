@@ -1,47 +1,68 @@
-import { Injectable } from '@angular/core';
+import {computed, Injectable, signal} from '@angular/core';
 import {CartProduct} from '../models/cartproduct.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
-  private cartProducts: CartProduct[] = []
-  private totalCartPrice: number = 0;
+  public cartProductsArray;
+  public totalCartPrice;
+
+  constructor() {
+    this.cartProductsArray = signal<CartProduct[]>([]);
+    this.totalCartPrice = signal<number>(0);
+    this.loadCart();
+  }
+
   // add to cart
   public addToCart(product: CartProduct) {
-    this.cartProducts.push(product);
-
+    console.log(product);
+    this.cartProductsArray.update((cart) => [...cart, product]);
+    console.log("product added:", product);
+    this.saveToCart();
   }
+
   // save to local storage
   public saveToCart() {
-    console.log(this.cartProducts);
-    localStorage.setItem('cartProducts', JSON.stringify(this.cartProducts));
+    console.log(this.cartProductsArray);
+    localStorage.setItem('cartProducts', JSON.stringify(this.cartProductsArray()));
+    console.log("cart saved");
   }
 
-  public loadCart() {
+  // load the cart
+  public loadCart(): void {
+    let tempCart: CartProduct[] = [];
     const jsonCartProducts = localStorage.getItem('cartProducts');
     if (jsonCartProducts !== null) {
-      this.cartProducts = JSON.parse(jsonCartProducts);
-      console.log("cart loaded");
+      tempCart = JSON.parse(jsonCartProducts);
     }
+    this.cartProductsArray.set(tempCart);
+    console.log("cart loaded");
   }
 
   // remove from cart
   public removeCartProduct(id: number): void {
-    this.cartProducts.splice(id, 1);
+    // remove shit from da cart
+    this.saveToCart();
   }
 
-  // show total cost in cart
+  // cart total
+  public cartTotal = computed(() =>
+    this.cartProductsArray().reduce((total, product) => total + product.price, 0).toFixed(2)
+  );
 
-  public cartTotal(): number {
-    for (let i = 0; i < this.cartProducts.length; i++) {
-      this.totalCartPrice += this.cartProducts[i].price;
-    }
-
-    return this.totalCartPrice
+  // whipe cart
+  public removeCart(): void {
+    this.cartProductsArray.set([]);
+    console.log("cart removed");
+    this.saveToCart()
   }
 
+  public getCartTotal() {
+    return this.cartTotal;
+  }
 
-
-  constructor() { }
+  public getCart() {
+    return this.cartProductsArray;
+  }
 }

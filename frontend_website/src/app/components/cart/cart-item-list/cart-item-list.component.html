@@ -1,10 +1,8 @@
 <div class="cart-items">
 <!--  hier komt nog forloop voor cart items-->
-  <app-cart-item/>
-  <app-cart-item/>
-  <app-cart-item/>
-  <app-cart-item/>
-  <app-cart-item/>
+  @for (cartProduct of cartProducts(); track cartProduct.id) {
+    <app-cart-item [cartProduct]="cartProduct"/>
+  }
 
 </div>
 

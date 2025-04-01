@@ -2,11 +2,13 @@
   <mat-card-content>
     <h3>Total price</h3>
     <span class="price-tag">
-    <p> € {{cartService.cartTotal()}}</p>
+    <p> € {{ cartTotal() }} </p>
+<!--      {{cartService.visibleCartTotal}}-->
     </span>
   </mat-card-content>
   <mat-card-actions>
-    <button>Order</button>
+    <button (click)="cartService.saveToCart()">Order</button>
+    <button (click)="cartService.removeCart()">wipe cart</button>
     <!--    hier moet nog de product.id worden ingevoegd!!!!-->
   </mat-card-actions>
 </mat-card>

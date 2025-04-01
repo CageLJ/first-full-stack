@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {MatCard, MatCardActions, MatCardContent, MatCardImage} from '@angular/material/card';
 import {CartService} from '../../../services/cart.service';
 
@@ -8,11 +8,17 @@ import {CartService} from '../../../services/cart.service';
     MatCard,
     MatCardActions,
     MatCardContent,
-    MatCardImage
   ],
   templateUrl: './price-total.component.html',
   styleUrl: './price-total.component.scss'
 })
-export class PriceTotalComponent {
+export class PriceTotalComponent{
   protected cartService = inject(CartService);
+
+
+  protected get cartTotal() {
+    return this.cartService.getCartTotal();
+  }
+
+
 }

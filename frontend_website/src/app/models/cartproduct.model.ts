@@ -4,7 +4,7 @@ export interface CartProduct {
   description: string,
   price: number,
   image: string,
-  quantity: number,
+  // quantity: number,
   // category: {
   //   id: number,
   // }
