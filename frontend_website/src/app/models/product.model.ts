@@ -4,7 +4,4 @@ export interface Product {
   description: string,
   price: number,
   image: string,
-  // category: {
-  //   id: number,
-  // }
 }

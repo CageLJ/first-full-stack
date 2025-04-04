@@ -11,15 +11,22 @@
 
   </figure>
   <span>
-    <a> Kleding </a>
-    <a> Gear </a>
-    <a> Accessoires </a>
+    <a routerLink="/category/1"> Kleding </a>
+    <a routerLink="/category/2"> Gear </a>
+    <a routerLink="/category/3"> Accessoires </a>
   </span>
 
   <section class="icons">
-    <a routerLink="/login">
-      <span class="material-icons">account_circle</span>
-    </a>
+    @if (loginService.isLoggedIn()){
+      <a routerLink="/account">
+<!--        <p>account</p>-->
+        <span class="material-icons">account_circle</span>
+      </a>
+    } @else {
+      <a routerLink="/login">
+        <button class="login-button">Log-in</button>
+      </a>
+    }
     <a routerLink="/cart">
       <span class="material-icons">shopping_cart</span>
     </a>

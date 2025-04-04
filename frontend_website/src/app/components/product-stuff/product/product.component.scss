@@ -3,7 +3,17 @@
   width: 18rem;
   height: 18rem;
 }
-
+a {
+  text-decoration: none;
+  color: black;
+}
+.card-product {
+  transition: transform 0.2s ease-in-out;
+}
+.card-product:hover {
+  //background-color: black;
+  transform: scale(1.05);
+}
 
 mat-card {
   width: 13rem;
@@ -21,6 +31,7 @@ mat-card {
   }
   mat-card-content{
     padding-left: 0.5rem;
+    padding-bottom: 0.2rem;
   }
 
 

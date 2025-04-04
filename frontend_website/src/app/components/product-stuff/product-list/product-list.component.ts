@@ -1,8 +1,6 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {ProductComponent} from '../product/product.component';
-import {DUMMY_PRODUCTS} from '../../../dummy-products';
 import {ProductService} from '../../../services/product.service';
-import {Product} from '../../../models/product.model';
 
 
 @Component({
@@ -16,6 +14,5 @@ export class ProductListComponent implements OnInit {
   protected products = this.productService.getProducts();
 
   ngOnInit() {
-    this.productService.loadProducts();
   }
 }

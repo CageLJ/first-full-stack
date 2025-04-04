@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import {RouterLink} from '@angular/router';
+import {LoginService} from '../../services/login.service';
 
 @Component({
   selector: 'app-header',
@@ -9,5 +10,5 @@ import {RouterLink} from '@angular/router';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
-
+  protected loginService = inject(LoginService);
 }

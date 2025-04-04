@@ -1,12 +1,16 @@
-<mat-card appearance="outlined">
-  <img mat-card-image [src]="imagePath()" alt="dit is een foto van {{ product.name }}">
-  <mat-card-content>
-    <h3>{{ product.name }}</h3>
-    <span class="price-tag">
-    <p> € {{ product.price.toFixed(2) }}</p>
-    </span>
-  </mat-card-content>
-  <mat-card-actions>
-    <button class="add-to-cart-button" (click)="onAddToCart(product)">Add to cart</button>
-  </mat-card-actions>
+<mat-card appearance="outlined" class="card-product">
+  <a routerLink="/products/{{ product.id }}">
+    <img mat-card-image [src]="imagePath()" alt="dit is een foto van {{ product.name }}">
+    <mat-card-content>
+      <h3>{{ product.name }}</h3>
+      <span class="price-tag">
+        <p> € {{ product.price.toFixed(2) }}</p>
+      </span>
+    </mat-card-content>
+  </a>
+    <mat-card-actions>
+      <button class="add-to-cart-button" (click)="onAddToCart(product)">Add to cart</button>
+    </mat-card-actions>
+
+
 </mat-card>
