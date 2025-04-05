@@ -20,8 +20,6 @@ export class PriceTotalComponent{
   protected loginService = inject(LoginService);
 
   constructor() {
-    console.log(this.cartService.cartProductsArray());
-    console.log(this.loginService.isLoggedIn());
   }
   protected get cartTotal() {
     return this.cartService.getCartTotal();

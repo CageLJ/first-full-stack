@@ -28,6 +28,7 @@ export class CartService {
     console.log("orderProducts:", orderProducts);
     console.log("to:", fullAdress);
     console.log("totalprice:", totalprice);
+
     // post naar api
 
   }
