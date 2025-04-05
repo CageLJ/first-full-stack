@@ -1,0 +1,67 @@
+.login-form {
+  margin-top: 0;
+  background-color: white;
+  border: 3px solid black;
+  border-radius: 15px;
+  box-shadow: 3px 3px 2px black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 30vw;
+  height: 70vh;
+  .login {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%
+
+  }
+  .identifier {
+    color: black;
+  }
+  .login-button {
+    width: 30%;
+    height: 2rem;
+    margin: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    font-size: 1.1rem;
+    background-color: turquoise;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .or{
+    font-size: 1rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.2rem;
+  }
+  a {
+    font-size: 1.1rem;
+    text-decoration: underline;
+    color: blue;
+  }
+}
+.example-full-width {
+  width: 80%;
+}
+.register-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: whitesmoke;
+}
+.or{
+  font-size: 1rem;
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+}
+a {
+  font-size: 1.1rem;
+  text-decoration: underline;
+  color: blue;
+}

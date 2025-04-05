@@ -5,6 +5,15 @@
   //align-items: center;
   background-color: whitesmoke;
   height: 100px;
+    .account-button{
+      display: flex;
+      flex-direction: row;
+    }
+    a{
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+    }
     span {
       display: flex;
       flex-direction: row;

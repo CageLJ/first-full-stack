@@ -13,8 +13,6 @@ export class LoginService {
   private httpClient = inject(HttpClient)
   private loggedIn: boolean = false;
   private token: string | null = null;
-  public lastVisitedUrl: string | null = null;
-
 
   constructor() {
     this.loadTokenFromLocalStorage()
@@ -29,6 +27,22 @@ export class LoginService {
 
   public getToken() {
     return this.token;
+  }
+
+  public register(login: Login) {
+    const subscription = this.httpClient.post<ResponseLoginData>(
+      environment.apiUrl + '/auth/register',
+      login
+    ).pipe(
+      tap(responseData => {
+        if (responseData.token) {
+          this.loggedIn = true;
+          this.token = responseData.token;
+          this.saveTokenInLocalStorage(responseData.token);
+        }
+      })
+    );
+    return subscription;
   }
 
   public login(login: Login) {

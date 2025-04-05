@@ -6,9 +6,15 @@
     </span>
   </mat-card-content>
   <mat-card-actions>
-    <button>Order</button>
+
+    <button
+      routerLink="/order"
+      [disabled]="!loginService.isLoggedIn() || cartService.cartProductsArray().length === 0">
+      Order
+    </button>
+
+
     <button (click)="cartService.removeCart()">Remove Cart</button>
-    <!--    hier moet nog de product.id worden ingevoegd!!!!-->
   </mat-card-actions>
 </mat-card>
 

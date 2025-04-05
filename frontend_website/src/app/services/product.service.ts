@@ -14,7 +14,6 @@ export class ProductService {
   private product = signal<Product | undefined>(undefined)
 
   constructor() {
-    // this.loadProducts();
   }
 
   public getProducts() {
@@ -26,20 +25,16 @@ export class ProductService {
   }
 
   public loadProducts() {
-    console.log('Load Products');
     this.httpClient.get<Product[]>(
       environment.apiUrl + '/products',
     ).subscribe({
       next: (responseData: Product[]) => {
-        console.log("data", responseData);
         this.products.set(responseData);
-        console.log("products:", this.products());
       },
       error: (error) => {
         console.log("i hav error")
       }
     })
-    console.log("data loading done")
   }
 
   public loadSingleProduct(id: number){

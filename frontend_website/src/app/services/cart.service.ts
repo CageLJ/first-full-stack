@@ -1,5 +1,6 @@
 import {computed, Injectable, signal} from '@angular/core';
 import {CartProduct} from '../models/cartproduct.model';
+import {Product} from '../models/product.model';
 
 @Injectable({
   providedIn: 'root'
@@ -14,19 +15,32 @@ export class CartService {
     this.loadCart();
   }
 
+  public checkOut(fullName:string, fullAdress:String):void {
+
+    let orderProducts:Product[] = []
+    const totalprice = this.cartTotal();
+
+    for (let product of this.cartProductsArray()) {
+      orderProducts.push(product);
+    }
+    this.removeCart()
+    console.log("Under the name:", fullName);
+    console.log("orderProducts:", orderProducts);
+    console.log("to:", fullAdress);
+    console.log("totalprice:", totalprice);
+    // post naar api
+
+  }
+
   // add to cart
   public addToCart(product: CartProduct) {
-    console.log(product);
     this.cartProductsArray.update((cart) => [...cart, product]);
-    console.log("product added:", product);
     this.saveToCart();
   }
 
   // save to local storage
   public saveToCart() {
-    console.log(this.cartProductsArray);
     localStorage.setItem('cartProducts', JSON.stringify(this.cartProductsArray()));
-    console.log("cart saved");
   }
 
   // load the cart
@@ -37,13 +51,6 @@ export class CartService {
       tempCart = JSON.parse(jsonCartProducts);
     }
     this.cartProductsArray.set(tempCart);
-    console.log("cart loaded");
-  }
-
-  // remove from cart
-  public removeCartProduct(id: number): void {
-    // remove shit from da cart
-    this.saveToCart();
   }
 
   // cart total
@@ -54,7 +61,6 @@ export class CartService {
   // wipe cart
   public removeCart(): void {
     this.cartProductsArray.set([]);
-    console.log("cart removed");
     this.saveToCart()
   }
 

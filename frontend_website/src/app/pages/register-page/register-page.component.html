@@ -1,1 +1,34 @@
-<p>register-page works!</p>
+<div class="register-card">
+<div class="login-form">
+  <h1>Register</h1>
+  <form (ngSubmit)="login()" class="login">
+    <mat-form-field class="example-full-width">
+      <mat-label class="identifier">Email</mat-label>
+      <input type="email" matInput [formControl]="emailFormControl" [errorStateMatcher]="matcher"
+             placeholder="Ex. pat@example.com" name="email" [(ngModel)]="email">
+
+      @if (emailFormControl.hasError('email') && !emailFormControl.hasError('required')) {
+        <mat-error>Please enter a valid email address</mat-error>
+      }
+      @if (emailFormControl.hasError('required')) {
+        <mat-error>Email is <strong>required</strong></mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field class="example-full-width">
+      <mat-label class="identifier">Password</mat-label>
+      <input matInput [type]="hide() ? 'password' : 'text'" [formControl]="passwordFromControl" [errorStateMatcher]="matcher"
+             name="password" [(ngModel)]="password" />
+      @if (passwordFromControl.hasError('email') && !passwordFromControl.hasError('required')) {
+        <mat-error>Please enter a valid password</mat-error>
+      }
+      @if (passwordFromControl.hasError('required')) {
+        <mat-error>Password is <strong>required</strong></mat-error>
+      }
+    </mat-form-field>
+<!--    confirm password?-->
+    <button type="submit" class="login-button">Register</button>
+  </form>
+  <p class="or">of</p>
+  <a routerLink="/login">Inloggen</a>
+</div>
+</div>
