@@ -21,6 +21,12 @@ export class LoginService {
     }
   }
 
+  public logout(){
+    this.loggedIn = false;
+    this.token = null;
+    localStorage.removeItem('authToken');
+  }
+
   public isLoggedIn() {
     return this.loggedIn;
   }

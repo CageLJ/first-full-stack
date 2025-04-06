@@ -1,6 +1,6 @@
 <mat-card appearance="outlined">
   <mat-card-content>
-    <h3>Total price</h3>
+    <h3>Totale prijs</h3>
     <span class="price-tag">
     <p> € {{ cartTotal() }} </p>
     </span>
@@ -10,11 +10,11 @@
     <button
       routerLink="/order"
       [disabled]="!loginService.isLoggedIn() || cartService.cartProductsArray().length === 0">
-      Order
+      Bestel
     </button>
 
 
-    <button (click)="cartService.removeCart()">Remove Cart</button>
+    <button (click)="cartService.removeCart()">Verwijder winkelwagen</button>
   </mat-card-actions>
 </mat-card>
 

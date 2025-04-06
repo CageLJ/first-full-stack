@@ -3,6 +3,8 @@ import {Product} from '../../../models/product.model';
 import {MatCard, MatCardActions, MatCardContent, MatCardImage} from '@angular/material/card';
 import {CartService} from '../../../services/cart.service';
 import {RouterLink} from '@angular/router';
+import {TranslateModule} from "@ngx-translate/core";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-product',
@@ -11,7 +13,8 @@ import {RouterLink} from '@angular/router';
     MatCard,
     MatCardActions,
     MatCardImage,
-    RouterLink
+    RouterLink,
+    TranslateModule
   ],
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
@@ -23,6 +26,10 @@ export class ProductComponent {
 
   protected onAddToCart(product: Product) {
     this.cartService.addToCart(product);
+  }
+  constructor(private translate: TranslateService) {
+    this.translate.addLangs(['nl', 'en']);
+    this.translate.setDefaultLang('nl');
   }
 }
 

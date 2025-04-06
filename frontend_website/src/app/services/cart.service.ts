@@ -1,6 +1,10 @@
-import {computed, Injectable, signal} from '@angular/core';
+import {computed, inject, Injectable, Signal, signal} from '@angular/core';
 import {CartProduct} from '../models/cartproduct.model';
 import {Product} from '../models/product.model';
+import {ResponseLoginData} from '../models/ResponseLoginData';
+import {environment} from '../../environments/environment';
+import {tap} from 'rxjs';
+import {HttpClient} from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -8,6 +12,8 @@ import {Product} from '../models/product.model';
 export class CartService {
   public cartProductsArray;
   public totalCartPrice;
+  private httpClient = inject(HttpClient)
+
 
   constructor() {
     this.cartProductsArray = signal<CartProduct[]>([]);
@@ -15,22 +21,23 @@ export class CartService {
     this.loadCart();
   }
 
-  public checkOut(fullName:string, fullAdress:String):void {
-
-    let orderProducts:Product[] = []
-    const totalprice = this.cartTotal();
+  public checkOut(nameUser:string, adress:String):void {
+    // prepare product list and cart total for posting
+    let products:Product[] = []
+    const totalPrice:string = this.cartTotal();
 
     for (let product of this.cartProductsArray()) {
-      orderProducts.push(product);
+      products.push(product);
     }
     this.removeCart()
-    console.log("Under the name:", fullName);
-    console.log("orderProducts:", orderProducts);
-    console.log("to:", fullAdress);
-    console.log("totalprice:", totalprice);
 
-    // post naar api
-
+    // post to api
+    this.httpClient.post(`${environment.apiUrl}/orders`, {
+      adress,
+      nameUser,
+      totalPrice,
+      products
+    }).subscribe();
   }
 
   // add to cart
@@ -55,7 +62,7 @@ export class CartService {
   }
 
   // cart total
-  public cartTotal = computed(() =>
+  public cartTotal:Signal<string> = computed(() =>
     this.cartProductsArray().reduce((total, product) => total + product.price, 0).toFixed(2)
   );
 

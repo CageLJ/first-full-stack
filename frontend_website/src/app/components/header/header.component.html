@@ -16,6 +16,11 @@
     <a routerLink="/category/3"> Accessoires </a>
   </span>
 
+  <section class="taal-buttons">
+    <button (click)="switchLanguage('en')"> {{ 'EN' | translate}}</button>
+    <button (click)="switchLanguage('nl')"> {{ 'NL' | translate}}</button>
+  </section>
+
   <section class="icons">
     @if (loginService.isLoggedIn()){
       <a routerLink="/account" class="account-button">
