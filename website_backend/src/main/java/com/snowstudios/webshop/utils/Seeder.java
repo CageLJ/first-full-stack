@@ -28,12 +28,29 @@ public class Seeder {
         this.categoryRepository.save(gear);
         this.categoryRepository.save(extras);
 
-        Product task1 = new Product("snowpants", "waterproof pants with padding for snowboarding", 89.99,clothing, "snowboard_pants.avif");
-        Product task2 = new Product("snowboarding jacket", "waterproof jacket for snowboarding", 129.99,clothing, "snowboard_jacket.avif");
-        Product task3 = new Product("helmet", "helmet to keep you safe while you shred", 109.99,gear, "snowboard_helm.jpg");
-        Product task4 = new Product("goggles", "goggles to ease sun on the eyes and keep the wind out of your eyes.", 99.99,gear, "goggles.avif");
-        Product task5 = new Product("turtle knee pads", "soft knee pads that look like turtles", 29.99,extras, "turtle_knee-pads.jpg");
-        Product task6 = new Product("dino suit", "dino suit cus fun", 39.99,extras, "turtle_knee-pads.jpg");
+        // clothing
+        Product task1 = new Product("Snowboarding broek heren", "Water en winddichte broek voor het snowboarden", 89.99,clothing, "snowboard_pants.avif");
+        Product task2 = new Product("snowboarding jas heren", "Water en winddichte jas voor het snowboarden", 129.99,clothing, "snowboard_jacket.avif");
+        Product task3 = new Product("Snowboarding broek vrouwen", "Water en winddichte broek voor het snowboarden", 89.99,clothing, "snowboardPantsWomen.avif");
+        Product task4 = new Product("Snowboarding jas vrouwen", "Water en winddichte jas voor het snowboarden", 129.99,clothing, "snowboardJacketWomen.avif");
+        Product task5 = new Product("Thermo shirt", "Thermo shirt om je bovenlichaam warm te houden zelfs op die hele koude dagen.", 19.99,clothing, "thermoShirt.webp");
+        Product task6 = new Product("Thermo broek", "Thermo broek om je benen warm te houden zelfs op die hele koude dagen.", 19.99,clothing, "thermoBroek.webp");
+
+        // gear
+        Product task7 = new Product("Oakley helm", "Helm om je veilig te houden op de piste.", 109.99,gear, "snowboard_helm.jpg");
+        Product task8 = new Product("Dope helm", "Helm om je veilig te houden op de piste.", 119.99,gear, "helmet2.avif");
+        Product task9 = new Product("Skibril", "Skibril om de wind uit je ogen te houden en de zon af te weren terwijl je op de piste zit.", 99.99,gear, "goggles.avif");
+        Product task10 = new Product("Magnetische Skibril", "Skibril met via magneten verwisselbare visor die je op elk moment kan veranderen voor de huidige condities op de berg.", 129.99,gear, "magneticGlasses.avif");
+        Product task11 = new Product("Helm met visor", "Deze helm heeft een ingebouwde visor die je op en neer kan doen voor wanneer je hem nodig hebt.", 159.99,gear, "helmetVisor.avif");
+
+
+        // accessiores
+        Product task12 = new Product("Turtle knee pads", "Soft knee pads that look like turtles", 29.99,extras, "turtle_knee-pads.jpg");
+        Product task13 = new Product("Balaclava", "Balaclava voor onder je helm die zorgt voor een comfortabele en warme snowboard ervaring.", 12.99,extras, "balaclava.jpg");
+        Product task14 = new Product("Rugbeschermer", "Rugbeschermer om je rug te beschermen in het geval dat je valt tijdens het snowboarden.", 39.99,extras, "rugbeschermer.jpg");
+        Product task15 = new Product("Muts", "Muts voor onder je helm of om je gewoon warm te houden in de winter.", 24.59,extras, "muts.avif");
+        Product task16 = new Product("Helmet cover", "A cute looking cover in the shape of a turquise penguin for your helmet", 23.99,extras, "helmetcover.webp");
+
 
         this.productRepository.save(task1);
         this.productRepository.save(task2);
@@ -41,5 +58,15 @@ public class Seeder {
         this.productRepository.save(task4);
         this.productRepository.save(task5);
         this.productRepository.save(task6);
+        this.productRepository.save(task7);
+        this.productRepository.save(task8);
+        this.productRepository.save(task9);
+        this.productRepository.save(task10);
+        this.productRepository.save(task11);
+        this.productRepository.save(task12);
+        this.productRepository.save(task13);
+        this.productRepository.save(task14);
+        this.productRepository.save(task15);
+        this.productRepository.save(task16);
     }
 }
