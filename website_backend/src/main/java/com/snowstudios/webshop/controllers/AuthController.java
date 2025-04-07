@@ -18,6 +18,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
+//@CrossOrigin("http://s1156901.student.inf-hsleiden.nl:16901")
 @RequestMapping("/auth")
 public class AuthController {
 

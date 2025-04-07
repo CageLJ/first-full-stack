@@ -21,9 +21,9 @@ public class Seeder {
 
     @EventListener
     public void seed(ContextRefreshedEvent event) {
-        ProductCategory clothing = new ProductCategory("clothing");
-        ProductCategory gear = new ProductCategory("gear");
-        ProductCategory extras = new ProductCategory("accesiores");
+        ProductCategory clothing = new ProductCategory("Kleding");
+        ProductCategory gear = new ProductCategory("Gear");
+        ProductCategory extras = new ProductCategory("Accessoires");
         this.categoryRepository.save(clothing);
         this.categoryRepository.save(gear);
         this.categoryRepository.save(extras);
@@ -33,11 +33,13 @@ public class Seeder {
         Product task3 = new Product("helmet", "helmet to keep you safe while you shred", 109.99,gear, "snowboard_helm.jpg");
         Product task4 = new Product("goggles", "goggles to ease sun on the eyes and keep the wind out of your eyes.", 99.99,gear, "goggles.avif");
         Product task5 = new Product("turtle knee pads", "soft knee pads that look like turtles", 29.99,extras, "turtle_knee-pads.jpg");
+        Product task6 = new Product("dino suit", "dino suit cus fun", 39.99,extras, "turtle_knee-pads.jpg");
 
         this.productRepository.save(task1);
         this.productRepository.save(task2);
         this.productRepository.save(task3);
         this.productRepository.save(task4);
         this.productRepository.save(task5);
+        this.productRepository.save(task6);
     }
 }

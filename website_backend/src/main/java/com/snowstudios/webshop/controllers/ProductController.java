@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @CrossOrigin("http://localhost:4200")
+//@CrossOrigin("http://s1156901.student.inf-hsleiden.nl:16901")
 @RequestMapping("/products")
 public class ProductController {
 
@@ -23,6 +24,12 @@ public class ProductController {
     public ResponseEntity<List<Product>> getAllProducts() {
         List<Product> products = this.productDAO.getAllTasks();
         return ResponseEntity.ok(products);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Product> getProductById(@PathVariable long id) {
+        Product product = this.productDAO.getProductById(id);
+        return ResponseEntity.ok(product);
     }
 
     @PostMapping("/create")

@@ -14,6 +14,8 @@ public class Order {
     private Long id;
 
     private String adress;
+    private String nameUser;
+    private String totalprice;
 
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
@@ -23,14 +25,32 @@ public class Order {
     @JsonManagedReference
     private List<OrderProduct> Products;
 
-    public Order(String adress, CustomUser user) {
+    public Order(String adress, CustomUser user, String nameUser, String totalprice, List<OrderProduct> Products) {
         this.adress = adress;
         this.user = user;
+        this.nameUser = nameUser;
+        this.totalprice = totalprice;
+        this.Products = Products;
     }
 
     public Order() {
     }
 
+    public String getTotalprice() {
+        return totalprice;
+    }
+
+    public void setTotalprice(String totalprice) {
+        this.totalprice = totalprice;
+    }
+
+    public String getNameUser() {
+        return nameUser;
+    }
+
+    public void setNameUser(String nameUser) {
+        this.nameUser = nameUser;
+    }
 
     public String getAdress() {
         return adress;

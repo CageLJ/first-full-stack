@@ -1,17 +1,13 @@
 package com.snowstudios.webshop.models;
-
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-
-import java.util.List;
 
 @Entity
 public class OrderProduct {
     @Id
     @GeneratedValue
     private Long id;
-    private Long quantity;
 
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
@@ -22,14 +18,11 @@ public class OrderProduct {
     private Product product;
 
 
-    public OrderProduct(Order order, Product product, Long quantity) {
-        this.order = order;
+    public OrderProduct(Product product) {
         this.product = product;
-        this.quantity = quantity;
     }
 
     public OrderProduct() {
-
     }
 
     public Order getOrder() {
