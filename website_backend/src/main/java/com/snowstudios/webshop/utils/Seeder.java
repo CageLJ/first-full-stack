@@ -43,7 +43,6 @@ public class Seeder {
         Product task10 = new Product("Magnetische Skibril", "Skibril met via magneten verwisselbare visor die je op elk moment kan veranderen voor de huidige condities op de berg.", 129.99,gear, "magneticGlasses.avif");
         Product task11 = new Product("Helm met visor", "Deze helm heeft een ingebouwde visor die je op en neer kan doen voor wanneer je hem nodig hebt.", 159.99,gear, "helmetVisor.avif");
 
-
         // accessiores
         Product task12 = new Product("Turtle knee pads", "Soft knee pads that look like turtles", 29.99,extras, "turtle_knee-pads.jpg");
         Product task13 = new Product("Balaclava", "Balaclava voor onder je helm die zorgt voor een comfortabele en warme snowboard ervaring.", 12.99,extras, "balaclava.jpg");
@@ -52,21 +51,26 @@ public class Seeder {
         Product task16 = new Product("Helmet cover", "A cute looking cover in the shape of a turquise penguin for your helmet", 23.99,extras, "helmetcover.webp");
 
 
-        this.productRepository.save(task1);
+
+        // top 5
         this.productRepository.save(task2);
-        this.productRepository.save(task3);
         this.productRepository.save(task4);
+        this.productRepository.save(task16);
+        this.productRepository.save(task10);
+        this.productRepository.save(task8);
+
+        // the rest
+        this.productRepository.save(task1);
+        this.productRepository.save(task3);
         this.productRepository.save(task5);
         this.productRepository.save(task6);
         this.productRepository.save(task7);
-        this.productRepository.save(task8);
         this.productRepository.save(task9);
-        this.productRepository.save(task10);
         this.productRepository.save(task11);
         this.productRepository.save(task12);
         this.productRepository.save(task13);
         this.productRepository.save(task14);
         this.productRepository.save(task15);
-        this.productRepository.save(task16);
+
     }
 }
