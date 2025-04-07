@@ -32,22 +32,22 @@ public class ProductController {
         return ResponseEntity.ok(product);
     }
 
-    @PostMapping("/create")
-    public ResponseEntity<String> createProduct(@RequestBody ProductDTO productDTO) {
-        this.productDAO.createProduct(productDTO);
-        return ResponseEntity.ok("Product created");
-    }
-
-    @PutMapping("/update/{id}")
-    public ResponseEntity<String> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
-        this.productDAO.updateProductById(id, productDTO);
-        return ResponseEntity.ok("Product updated with id: " + id);
-    }
-
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
-        this.productDAO.deleteProductById(id);
-        return ResponseEntity.ok("Product deleted with id: " + id);
-    }
+//    @PostMapping("/create")
+//    public ResponseEntity<String> createProduct(@RequestBody ProductDTO productDTO) {
+//        this.productDAO.createProduct(productDTO);
+//        return ResponseEntity.ok("Product created");
+//    }
+//
+//    @PutMapping("/update/{id}")
+//    public ResponseEntity<String> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
+//        this.productDAO.updateProductById(id, productDTO);
+//        return ResponseEntity.ok("Product updated with id: " + id);
+//    }
+//
+//    @DeleteMapping("/delete/{id}")
+//    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
+//        this.productDAO.deleteProductById(id);
+//        return ResponseEntity.ok("Product deleted with id: " + id);
+//    }
 
 }

@@ -31,9 +31,9 @@ public class ProductCategoryController {
         return ResponseEntity.ok(category);
     }
 
-    @PostMapping("/create")
-    public ResponseEntity<String> createCategory(@RequestBody ProductCategoryDTO productCategoryDTO) {
-        this.productCategoryDAO.createProductCategory(productCategoryDTO);
-        return ResponseEntity.ok("New Product category was created");
-    }
+//    @PostMapping("/create")
+//    public ResponseEntity<String> createCategory(@RequestBody ProductCategoryDTO productCategoryDTO) {
+//        this.productCategoryDAO.createProductCategory(productCategoryDTO);
+//        return ResponseEntity.ok("New Product category was created");
+//    }
 }
