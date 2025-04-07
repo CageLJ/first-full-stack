@@ -48,6 +48,29 @@
         }
       }
     }
+  .taal-buttons{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    button {
+      background-color: #008CBA;
+      border: none;
+      color: white;
+      padding: 0.25rem 0.5rem;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin-left: 1rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: #005f73;
+      }
+    }
+  }
 
 }
 

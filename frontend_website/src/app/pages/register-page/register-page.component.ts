@@ -5,6 +5,8 @@ import {FormControl, FormsModule, ReactiveFormsModule, Validators} from '@angula
 import {Router, RouterLink} from '@angular/router';
 import {LoginService} from '../../services/login.service';
 import {MatInput, MatLabel} from '@angular/material/input';
+import {TranslateModule} from "@ngx-translate/core";
+import {TranslateService} from "@ngx-translate/core";
 
 
 @Component({
@@ -17,6 +19,7 @@ import {MatInput, MatLabel} from '@angular/material/input';
     MatError,
     MatFormField,
     RouterLink,
+    TranslateModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './register-page.component.html',
@@ -25,6 +28,7 @@ import {MatInput, MatLabel} from '@angular/material/input';
 export class RegisterPageComponent {
   protected email = "";
   protected password = "";
+  hide = signal(true);
 
   emailFormControl = new FormControl('', [Validators.required, Validators.email]);
   passwordFromControl = new FormControl('', [Validators.required, Validators.pattern(StrongPasswordRegx)]);
@@ -33,10 +37,10 @@ export class RegisterPageComponent {
   private loginService = inject(LoginService);
   private router = inject(Router);
 
-  hide = signal(true);
-  protected clickEvent(event: MouseEvent) {
-    this.hide.set(!this.hide());
-  };
+  constructor(private translate: TranslateService) {
+    this.translate.addLangs(['nl', 'en']);
+    this.translate.setDefaultLang('nl');
+  }
 
   protected login(): void {
     console.log("logging in!")

@@ -7,7 +7,6 @@ import {CartProduct} from '../../../models/cartproduct.model';
   selector: 'app-cart-item',
   imports: [
     MatCard,
-    MatCardActions,
     MatCardContent,
     MatCardImage
   ],

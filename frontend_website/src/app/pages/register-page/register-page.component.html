@@ -1,34 +1,33 @@
 <div class="register-card">
 <div class="login-form">
-  <h1>Register</h1>
+  <h1>{{ 'register.register' | translate }}</h1>
   <form (ngSubmit)="login()" class="login">
     <mat-form-field class="example-full-width">
-      <mat-label class="identifier">Email</mat-label>
+      <mat-label class="identifier">{{ 'register.email' | translate }}</mat-label>
       <input type="email" matInput [formControl]="emailFormControl" [errorStateMatcher]="matcher"
              placeholder="Ex. pat@example.com" name="email" [(ngModel)]="email">
 
       @if (emailFormControl.hasError('email') && !emailFormControl.hasError('required')) {
-        <mat-error>Please enter a valid email address</mat-error>
+        <mat-error>{{ 'register.emailPlease' | translate }}</mat-error>
       }
       @if (emailFormControl.hasError('required')) {
-        <mat-error>Email is <strong>required</strong></mat-error>
+        <mat-error>{{ 'register.emailIs' | translate }}<strong>{{ 'register.verplicht' | translate }}</strong></mat-error>
       }
     </mat-form-field>
     <mat-form-field class="example-full-width">
-      <mat-label class="identifier">Password</mat-label>
+      <mat-label class="identifier">{{ 'register.password' | translate }}</mat-label>
       <input matInput [type]="hide() ? 'password' : 'text'" [formControl]="passwordFromControl" [errorStateMatcher]="matcher"
              name="password" [(ngModel)]="password" />
       @if (passwordFromControl.hasError('email') && !passwordFromControl.hasError('required')) {
-        <mat-error>Please enter a valid password</mat-error>
+        <mat-error>{{ 'register.passwordPlease' | translate }}</mat-error>
       }
       @if (passwordFromControl.hasError('required')) {
-        <mat-error>Password is <strong>required</strong></mat-error>
+        <mat-error>{{ 'register.passwordIs' | translate }}<strong>{{ 'register.verplicht' | translate }}</strong></mat-error>
       }
     </mat-form-field>
-<!--    confirm password?-->
-    <button type="submit" class="login-button">Register</button>
+    <button type="submit" class="login-button">{{ 'register.register' | translate }}</button>
   </form>
-  <p class="or">of</p>
-  <a routerLink="/login">Inloggen</a>
+  <p class="or">{{ 'register.of' | translate }}</p>
+  <a routerLink="/login">{{ 'register.login' | translate }}</a>
 </div>
 </div>

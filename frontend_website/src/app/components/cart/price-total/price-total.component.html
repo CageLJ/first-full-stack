@@ -1,6 +1,6 @@
 <mat-card appearance="outlined">
   <mat-card-content>
-    <h3>Totale prijs</h3>
+    <h3>{{ 'priceTotal.total' | translate }}</h3>
     <span class="price-tag">
     <p> € {{ cartTotal() }} </p>
     </span>
@@ -10,11 +10,11 @@
     <button
       routerLink="/order"
       [disabled]="!loginService.isLoggedIn() || cartService.cartProductsArray().length === 0">
-      Bestel
+      {{ 'priceTotal.order' | translate }}
     </button>
 
 
-    <button (click)="cartService.removeCart()">Verwijder winkelwagen</button>
+    <button (click)="cartService.removeCart()">{{ 'priceTotal.remove' | translate }}</button>
   </mat-card-actions>
 </mat-card>
 
