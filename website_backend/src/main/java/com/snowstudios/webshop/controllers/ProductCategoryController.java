@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin("http://localhost:4200")
-//@CrossOrigin("http://s1156901.student.inf-hsleiden.nl:16901")
+//@CrossOrigin("http://localhost:4200")
+@CrossOrigin("http://s1156901.student.inf-hsleiden.nl:16901")
 @RequestMapping("/categories")
 public class ProductCategoryController {
     private ProductCategoryDAO productCategoryDAO;
