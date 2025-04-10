@@ -1,0 +1,16 @@
+<h3>Bestelling #{{ order.id }}</h3>
+<p>Address: {{ order.adress }}</p>
+<p>Naam: {{ order.nameUser }}</p>
+<p>Totale prijs: {{ order.totalprice }}</p>
+<article class="order-item-info">
+  @for (productItem of order.products; track productItem.id){
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <p>{{ productItem.product.name }}</p>
+        <span class="price-tag">
+        <p> €{{ productItem.product.price }}</p>
+      </span>
+      </mat-card-content>
+    </mat-card>
+  }
+</article>

@@ -1,0 +1,8 @@
+<app-header/>
+<h1>{{ 'account.account' | translate }}</h1>
+<h2>{{ 'account.orders' | translate }}</h2>
+@for (order of orders(); track order.id){
+  <app-order [order]="order" />
+}
+
+

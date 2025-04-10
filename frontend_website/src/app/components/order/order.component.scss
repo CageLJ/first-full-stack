@@ -1,0 +1,29 @@
+.order-item-info{
+  display: flex;
+  flex-direction: column;
+  margin-left: 1.5rem;
+  width: 100%;
+}
+mat-card {
+  display: flex;
+  flex-direction: row;
+  width: 40vw;
+  border: 2px;
+  border-style: solid;
+  border-radius: 10px;
+  border-color: black;
+  margin-bottom: 0.5rem;
+
+  //font-size: 12px;
+
+  //img {
+  //  padding: 0;
+  //  //width: ;
+  //  height: 7rem;
+  //  border-radius: 10px 0 0 10px;
+  //}
+
+  mat-card-content {
+    padding-left: 0.5rem;
+  }
+}

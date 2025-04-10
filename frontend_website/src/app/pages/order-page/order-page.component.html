@@ -1,0 +1,53 @@
+<app-header/>
+<h1>{{ 'order.details' | translate }}</h1>
+<form class="checkout" (ngSubmit)="checkout()">
+  <div class="deliveryform">
+    <h2>{{ 'order.delivery' | translate }}</h2>
+    <table class="example-full-width" cellspacing="0"><tr>
+    <td><mat-form-field class="example-full-width">
+      <mat-label>{{ 'order.voornaam' | translate }}</mat-label>
+      <input type="firstname" matInput [formControl]="firstnameFormControl" [(ngModel)]="firstname">
+    </mat-form-field></td>
+    <td><mat-form-field class="example-full-width">
+      <mat-label>{{ 'order.achternaam' | translate }}</mat-label>
+      <input type="lastname" matInput [formControl]="lastnameFormControl" [(ngModel)]="lastname">
+    </mat-form-field></td>
+  </tr></table>
+
+      <mat-form-field class="adress-field">
+        <mat-label>{{ 'register.address' | translate }}</mat-label>
+        <input type="adress" matInput placeholder="Ex. Zernikedreef 11" [formControl]="adressFormControl" [(ngModel)]="adress">
+      </mat-form-field>
+    <div class="city+post">
+      <mat-form-field class="info-field">
+        <mat-label>{{ 'order.post' | translate }}</mat-label>
+        <input type="postcode" matInput #postalCode maxlength="6" placeholder="Ex. 2333CK" [formControl]="postcodeFormControl" [(ngModel)]="postcode">
+      </mat-form-field>
+
+      <mat-form-field class="info-field">
+        <mat-label>{{ 'order.stad' | translate }}</mat-label>
+        <input type="city" matInput placeholder="Ex. Leiden" [formControl]="cityFormControl" [(ngModel)]="city">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="checkout-button">
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <h2>{{ 'order.totaalprijs' | translate }}</h2>
+      <span class="price-tag">
+    <p> € {{ cartTotal() }} </p>
+    </span>
+    </mat-card-content>
+    <mat-card-actions>
+      <button
+        type="submit"
+        routerLink="/"
+        [disabled]="firstnameFormControl.invalid || lastnameFormControl.invalid || adressFormControl.invalid || postcodeFormControl.invalid || cityFormControl.invalid"
+        (click)="checkout()">
+        {{ 'order.place' | translate }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+  </div>
+</form>

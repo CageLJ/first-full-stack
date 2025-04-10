@@ -1,0 +1,19 @@
+<app-header/>
+<div class="img+text">
+  @if (product() !== undefined) {
+  <img [src]="imagePath()" alt="dit is een foto van {{ product()?.name }}" class="product-image"/>
+
+
+
+  <div class="product-info">
+    <h1>{{product()?.name}}</h1>
+    <p class="price-tag">€ {{ product()?.price }}</p>
+    <button class="add-to-cart-button" (click)="cartService.addToCart(product()!)">{{ 'product.addToCart' | translate }}</button>
+    <h2>{{ 'product.beschrijving' | translate }}</h2>
+    <p>{{product()?.description}}</p>
+  </div>
+  } @else {
+    <p>could not find this product</p>
+  }
+</div>
+
