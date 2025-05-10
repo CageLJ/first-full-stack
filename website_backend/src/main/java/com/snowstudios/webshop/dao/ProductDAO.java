@@ -21,7 +21,7 @@ public class ProductDAO {
         this.productCategoryRepository = productCategoryRepository;
     }
 
-    public List<Product> getAllTasks() {
+    public List<Product> getAllProducts() {
         List<Product> products = productRepository.findAll();
         return products;
     }

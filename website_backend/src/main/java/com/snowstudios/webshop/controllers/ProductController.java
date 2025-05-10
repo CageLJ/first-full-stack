@@ -1,7 +1,6 @@
 package com.snowstudios.webshop.controllers;
 
 import com.snowstudios.webshop.dao.ProductDAO;
-import com.snowstudios.webshop.dto.ProductDTO;
 import com.snowstudios.webshop.models.Product;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +21,7 @@ public class ProductController {
 
     @GetMapping
     public ResponseEntity<List<Product>> getAllProducts() {
-        List<Product> products = this.productDAO.getAllTasks();
+        List<Product> products = this.productDAO.getAllProducts();
         return ResponseEntity.ok(products);
     }
 
