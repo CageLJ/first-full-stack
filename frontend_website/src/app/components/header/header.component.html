@@ -11,12 +11,20 @@
 
   </figure>
   <span>
-    <a routerLink="/category/1"> Kleding </a>
-    <a routerLink="/category/2"> Gear </a>
-    <a routerLink="/category/3"> Accessoires </a>
+    <a routerLink="/category/1"> {{ 'header.clothing' | translate }} </a>
+    <a routerLink="/category/2"> {{ 'header.gear' | translate }} </a>
+    <a routerLink="/category/3"> {{ 'header.accessoires' | translate }} </a>
   </span>
 
   <section class="taal-buttons">
+    <button class="color-button" (click)="toggleColor()">
+      @if(incolor == true){
+        <img alt="" src="assets/icons/rgbCircle.png"/>
+      } @else{
+        <img alt="" src="assets/icons/grayscale.svg"/>
+      }
+
+    </button>
     <button (click)="switchLanguage('en')"> {{ 'EN' | translate}}</button>
     <button (click)="switchLanguage('nl')"> {{ 'NL' | translate}}</button>
   </section>

@@ -14,7 +14,7 @@
 	"priceTotal.order": "Bestellen",
 	"priceTotal.remove": "Winkelwagen verwijderen",
 	"priceTotal.total": "Totaalprijs",
-	"product.addToCart": "Add to cart",
+	"product.addToCart": "In winkelwagen",
 	"product.allProducts": "Alle producten",
 	"product.beschrijving": "Beschrijving",
 	"register.accountMaken": "Een account aanmaken",
@@ -28,5 +28,8 @@
 	"register.passwordIs": "Wachtwoord is",
 	"register.passwordPlease": "Vul alstublieft een geldig wachtwoord in",
 	"register.register": "Registreren",
-	"register.verplicht": "verplicht"
+	"register.verplicht": "verplicht",
+  "header.clothing": "Kleding",
+  "header.gear": "Uitrusting",
+  "header.accessoires": "Accessoires"
 }

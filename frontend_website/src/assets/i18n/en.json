@@ -28,5 +28,8 @@
 	"register.passwordIs": "Password is",
 	"register.passwordPlease": "Please enter a valid password",
 	"register.register": "Register",
-	"register.verplicht": "required"
+	"register.verplicht": "required",
+  "header.clothing": "Clothing",
+  "header.gear": "Gear",
+  "header.accessoires": "Accessories"
 }
